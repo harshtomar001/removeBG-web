@@ -1,0 +1,417 @@
+/* =====================================
+   MAIN FOOTER
+===================================== */
+
+.website-footer {
+    width: 100%;
+    box-sizing: border-box;
+
+    padding: 60px 7% 24px;
+
+    background: linear-gradient(
+            135deg,
+            #F8FAFF 0%,
+            #EEF2FF 55%,
+            #F3F1FF 100%
+    );
+
+    border-top: 1px solid #E0E7FF;
+
+    font-family: Manrope, Poppins, Inter, sans-serif;
+}
+
+
+/* =====================================
+   MAIN FOOTER CONTENT
+===================================== */
+
+.footer-main {
+    display: grid;
+
+    grid-template-columns: 1.7fr 1fr 1fr 1fr;
+
+    gap: 45px;
+
+    max-width: 1400px;
+    margin: 0 auto 45px;
+}
+
+
+/* =====================================
+   BRAND
+===================================== */
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 18px;
+
+    max-width: 340px;
+}
+
+
+/* Logo */
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    text-decoration: none;
+
+    color: #101828;
+
+    font-size: 23px;
+    font-weight: 800;
+
+    transition: opacity 0.2s ease;
+}
+
+.footer-logo:hover {
+    opacity: 0.8;
+}
+
+.footer-logo img {
+    display: block;
+
+    width: 42px;
+    height: 42px;
+
+    object-fit: contain;
+
+    border-radius: 12px;
+}
+
+
+/* Description */
+
+.footer-description {
+    margin: 0;
+
+    color: #667085;
+
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.9;
+}
+
+
+/* AI badge */
+
+.footer-powered-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 8px 12px;
+
+    border: 1px solid #DCE5FF;
+    border-radius: 20px;
+
+    background-color: #FFFFFF;
+
+    color: #0F58F4;
+
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.footer-powered-badge svg {
+    flex-shrink: 0;
+}
+
+
+/* =====================================
+   FOOTER COLUMNS
+===================================== */
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 17px;
+}
+
+
+/* Column headings */
+
+.footer-column h3 {
+    margin: 0 0 5px;
+
+    color: #101828;
+
+    font-size: 15px;
+    font-weight: 800;
+}
+
+
+/* Footer links */
+
+.footer-column a {
+    color: #667085;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition:
+            color 0.2s ease,
+            transform 0.2s ease;
+}
+
+.footer-column a:hover {
+    color: #0F58F4;
+    transform: translateX(3px);
+}
+
+
+/* =====================================
+   DIVIDER
+===================================== */
+
+.footer-divider {
+    width: 100%;
+    max-width: 1400px;
+
+    height: 1px;
+
+    margin: 0 auto 22px;
+
+    background-color: #DCE3F5;
+}
+
+
+/* =====================================
+   BOTTOM FOOTER
+===================================== */
+
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+
+/* Copyright */
+
+.footer-copyright {
+    margin: 0;
+
+    color: #667085;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* Made with love */
+
+.footer-made-with {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    color: #667085;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.footer-heart {
+    color: #F04464;
+}
+
+
+/* =====================================
+   SOCIAL LINKS
+===================================== */
+
+.footer-social-links {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+}
+
+
+.footer-social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+
+    border: 1px solid #DCE5FF;
+    border-radius: 50%;
+
+    background-color: #FFFFFF;
+
+    color: #667085;
+
+    text-decoration: none;
+
+    transition:
+            color 0.2s ease,
+            background-color 0.2s ease,
+            border-color 0.2s ease,
+            transform 0.2s ease;
+}
+
+
+.footer-social-links a:hover {
+    color: #FFFFFF;
+    background-color: #0F58F4;
+    border-color: #0F58F4;
+
+    transform: translateY(-3px);
+}
+
+
+/* =====================================
+   TABLETS
+===================================== */
+
+@media (max-width: 1024px) {
+
+    .website-footer {
+        padding: 50px 5% 22px;
+    }
+
+    .footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 40px 35px;
+    }
+
+    .footer-brand {
+        max-width: 380px;
+    }
+
+    .footer-bottom {
+        flex-wrap: wrap;
+    }
+
+}
+
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 600px) {
+
+    .website-footer {
+        padding: 40px 22px 20px;
+    }
+
+    .footer-main {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 35px 20px;
+
+        margin-bottom: 32px;
+    }
+
+    /* Brand occupies the entire first row */
+
+    .footer-brand {
+        grid-column: 1 / -1;
+
+        max-width: 100%;
+        gap: 14px;
+    }
+
+    .footer-logo {
+        font-size: 21px;
+    }
+
+    .footer-logo img {
+        width: 38px;
+        height: 38px;
+    }
+
+    .footer-description {
+        max-width: 360px;
+
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .footer-column {
+        gap: 15px;
+    }
+
+    .footer-column h3 {
+        font-size: 14px;
+    }
+
+    .footer-column a {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: center;
+
+        gap: 16px;
+
+        text-align: center;
+    }
+
+    .footer-copyright {
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    .footer-made-with {
+        font-size: 11px;
+    }
+
+    .footer-social-links {
+        gap: 12px;
+    }
+
+}
+
+
+/* =====================================
+   VERY SMALL SCREENS
+===================================== */
+
+@media (max-width: 360px) {
+
+    .website-footer {
+        padding: 35px 16px 18px;
+    }
+
+    .footer-main {
+        gap: 30px 14px;
+    }
+
+    .footer-column a {
+        font-size: 11px;
+    }
+
+    .footer-logo {
+        font-size: 19px;
+    }
+
+    .footer-social-links a {
+        width: 33px;
+        height: 33px;
+    }
+
+}

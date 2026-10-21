@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <g stroke="#4F5CFF" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- smooth cloud body -->
+    <path d="M30 66
+             C21 66 14 59 14 50
+             C14 41.5 20.5 34.5 29 34
+             C31.5 22 42 13 55 13
+             C69 13 80.5 24 81.5 37.5
+             C88 39.5 93 45.5 93 52.5
+             C93 60.5 86.5 67 78.5 67
+             L30 66 Z"/>
+    <!-- upload arrow -->
+    <line x1="53" y1="46" x2="53" y2="80"/>
+    <path d="M39 58 L53 44 L67 58"/>
+  </g>
+</svg>

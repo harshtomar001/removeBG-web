@@ -1,0 +1,281 @@
+
+.main-section-container{
+
+    display: flex;
+    flex-direction: row;
+    background: linear-gradient(
+                125deg,
+                #f8faff 0%,
+                #edf3ff 50%,
+                #f3f1f8 100%
+    );
+    padding: 20px 24px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    width: 100%;
+    height: fit-content;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+
+
+}
+
+
+.main-section-left{
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding-left: 5%;
+
+}
+
+.main-section-ai_badge {
+    width: fit-content;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 8px;
+    border-radius: 10px;
+    background: #EEF2FF;
+    color: #4338CA;
+    border: 1px solid #C7D2FE;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: Manrope, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+
+.main-section-right-preview{
+    flex:1 ;
+    display: flex;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+
+}
+
+
+.main-section-title1 , .main-section-title2{
+    color: black;
+    font-family: Manrope, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: clamp(32px , 4vw, 4vw);
+    font-weight: bold;
+
+}
+
+.main-section-title2 span{
+    color: #2563EB;
+    background: #F5F3FF;
+
+}
+
+.main-section-description{
+    font-family: Manrope, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    font-weight: bolder;
+    overflow-wrap: break-word;
+    max-width: 420px;
+    color: #635e5e;
+    margin-top: 10px;
+    margin-bottom: 10px;
+
+}
+
+.main-section-features{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 75%;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.feature-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #44484d;
+    font-family: Manrope, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.feature-icon {
+    width: 18px;
+    height: 18px;
+    color: #2563EB;
+    stroke-width: 2;
+    flex-shrink: 0;
+}
+
+.main-section-upload-container{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    background: white;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    height: 180px;
+    width: 80%;
+    flex-shrink: 0;
+
+}
+
+.main-section-upload-area{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    border: #2563EB dashed 1.5px;
+    border-radius: 10px;
+    transition:
+            background-color 0.2s ease,
+            border-color 0.2s ease;
+
+    flex-shrink: 0;
+
+}
+
+.main-section-upload-button{
+
+    padding: 5px 8px;
+    border-radius: 8px;
+    background: #2563EB;
+    color: white;
+    font-weight: bold;
+    font-family: Manrope, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    border: none;
+    margin-top: 8px;
+    margin-bottom: 8px;
+    transition: .2s ease-in;
+}
+
+.main-section-upload-area p{
+    font-family: Manrope, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    font-weight:  bolder;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+
+}
+
+.main-section-upload-button:hover{
+
+    transform: scale(1.05);
+
+    cursor: pointer;
+
+}
+
+.main-section-upload-area.dragging {
+    background: #EEF2FF;
+    border-color: #7C3AED;
+    border-style: solid;
+}
+
+.selected-file {
+    color: #166534;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.upload-error {
+    color: #DC2626;
+    font-size: 14px;
+    text-align: center;
+}
+
+
+.hero-preview-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 1;
+    min-width: 0;
+    min-height: 480px;
+
+    padding: 20px;
+    margin-bottom: 30px;
+    box-sizing: border-box;
+    overflow: visible;
+}
+
+.hero-preview-circle-hallow{
+    position: absolute;
+    width: 68%;
+    height: 500px;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 50%;
+    background: #f7f7f8;
+
+}
+
+.hero-preview-before,
+.hero-preview-after {
+    position: absolute;
+
+    width: 48%;
+    height: 400px;
+
+    box-sizing: border-box;
+    border: 2px solid #DDE4FF;
+    border-radius: 20px;
+
+    background: white;
+    box-shadow: 0 15px 40px rgba(79, 70, 229, 0.12);
+}
+
+.hero-preview-before {
+    left: 5%;
+    top: 35px;
+
+    transform: rotate(-3deg);
+    z-index: 1;
+}
+
+.hero-preview-after {
+    right: 3%;
+    top: 75px;
+
+    transform: rotate(3deg);
+    z-index: 2;
+}
+
+.hero-preview-before img,
+.hero-preview-after img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    border-radius: 18px;
+}
+
+.preview-label {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 3;
+
+    padding: 6px 14px;
+    color: white;
+    background: #4F46E5;
+
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}

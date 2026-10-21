@@ -1,0 +1,144 @@
+/*            *************   hero section   *************             */
+
+.section_hero{
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    /* justify-content: center;  <-- remove this */
+    font-family: Manrope, Poppins, sans-serif;
+    border-right: #e2e3e6 1px solid;
+    padding: 40px 20px 40px 60px;      /* top/bottom padding replaces the margins that get overridden below */
+    position: relative;
+    overflow-y: auto;                  /* drop the earlier "overflow: hidden", it's redundant */
+    overflow-x: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    background: linear-gradient(135deg, #e7ecfd 0%, #ede9fe 50%, #faf5ff 100%);
+}
+
+/* centers the content when there's spare room, starts at the top when it overflows */
+.section_hero > :first-child { margin-top: auto; }
+
+.section_hero > :last-child  { margin-bottom: auto; }
+
+.section_hero::-webkit-scrollbar {
+    display: none;
+}
+
+.section_hero > * {
+    position: relative;
+    z-index: 1;
+}
+
+#web_logo{
+    height:36px;
+    width: 36px;
+    margin-right: 10px;
+
+}
+
+.title{
+
+    margin-top: 20px;
+    width: fit-content;
+    height: fit-content;
+    display: flex;
+    font-weight: bold;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+
+}
+
+.title span{
+
+    background:linear-gradient(90deg,#7C3AED,#2563EB);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+}
+
+.text_intro{
+
+    font-weight: bold;
+    font-family: Manrope,"JetBrains Mono" ,  Poppins, Inter, sans-serif;
+    margin-top: 20px;
+    width: fit-content;
+    height: fit-content;
+    font-size: clamp(28px, 3vw, 40px);   /* stops the 3-line headline from filling the panel */
+
+
+}
+
+.text_intro span{
+    background:linear-gradient(90deg,#7C3AED, #2f4e91,#7C3AED, #5a3981);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    font-family: "Rage Italic", sans-serif;
+    font-style: italic;
+}
+
+.text_overview{
+
+    font-size: 17px;
+    font-family: Manrope ,"Poppins", sans-serif;
+    font-style: normal;
+    font-weight: normal;
+    color: black;
+    margin-top: 18px;
+
+}
+
+.preview_div{
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 10px;
+}
+
+.preview_img{
+    flex: 1 1 0;
+    min-width: 0;          /* lets them shrink instead of overflowing */
+    max-width: 200px;
+    height: auto;
+    aspect-ratio: 200 / 190;
+}
+
+.bullet_div{
+    display: flex;
+    flex-direction: column;
+    margin-top: 16px;
+}
+
+.bullet{
+    width: fit-content;
+    height: fit-content;
+    display: flex;
+    flex-direction: row;
+    align-items: start;
+    gap: 5px;
+    margin-bottom: 10px;
+    transition: 0.5s ease-in-out;
+}
+
+.bullet:hover{
+    transform: scale(1.05);
+    cursor: pointer;
+}
+
+.bullet_title{
+    font-weight: 700;
+    color: black;
+    font-family: Manrope,"JetBrains Mono ExtraBold" , Inter , sans-serif ;
+    font-size:15px ;
+}
+
+.bullet_subtitle{
+    font-weight: 500;
+    color: #4b5563;
+    font-family: Manrope,"JetBrains Mono" , Inter , sans-serif ;
+    font-size:15px ;
+}

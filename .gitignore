@@ -1,0 +1,96 @@
+# ==========================================
+# Python
+# ==========================================
+__pycache__/
+*.py[cod]
+*.pyd
+*.so
+.python-version
+
+# Python virtual environments
+.venv/
+.venv-*/
+venv/
+env/
+
+# Python packaging and test artifacts
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ==========================================
+# Environment variables and secrets
+# ==========================================
+.env
+.env.*
+!.env.example
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Service account credentials
+service-account*.json
+*-service-account*.json
+
+# ==========================================
+# BiRefNet and other large model checkpoints
+# ==========================================
+**/models/
+*.safetensors
+*.pth
+*.pt
+*.onnx
+*.ckpt
+*.bin
+
+# ==========================================
+# Node.js / React / Vite
+# ==========================================
+node_modules/
+**/node_modules/
+
+**/dist/
+**/build/
+
+.vite/
+coverage/
+*.tsbuildinfo
+
+# Local environment files
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# ==========================================
+# Logs and temporary files
+# ==========================================
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+
+# ==========================================
+# Editors and operating system
+# ==========================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==========================================
+# Local uploads and generated images
+# ==========================================
+uploads/
+outputs/
+results/
