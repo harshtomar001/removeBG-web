@@ -1,0 +1,384 @@
+/* ---------- Theme tokens for the rotating phrase ---------- */
+.main-section-title2 {
+    --slot-bg: #f5f3ff;
+    --slot-ink: #2563eb;
+    --slot-chk-a: #d6e0fa;
+    --slot-chk-b: #ffffff;
+    --slot-glow: rgba(37, 99, 235, 0.85);
+}
+
+/* Dark mode defaults to blue; no data-accent attribute is required. */
+:root[data-theme="dark"] .main-section-title2 {
+    --slot-bg: #32191d;
+    --slot-ink: var(--ink);
+    --slot-chk-a: #51282d;
+    --slot-chk-b: #261619;
+    --slot-glow: rgba(248, 72, 83, 0.95);
+}
+
+.main-section-container{
+
+    display: flex;
+    flex-direction: row;
+    background: linear-gradient(
+            125deg,
+            #f8faff 0%,
+            #edf3ff 50%,
+            #f3f1f8 100%
+    );
+    padding: 20px 24px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    width: 100%;
+    height: fit-content;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+
+
+}
+
+
+.main-section-left{
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding-left: 5%;
+
+}
+
+.main-section-ai_badge {
+    width: fit-content;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 8px;
+    border-radius: 10px;
+    background: #EEF2FF;
+    color: #4338CA;
+    border: 1px solid #C7D2FE;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: Manrope, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+
+.main-section-right-preview{
+    flex:1 ;
+    display: flex;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+
+}
+
+
+.main-section-title1 , .main-section-title2{
+    color: black;
+    font-family: Manrope, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: clamp(32px , 4vw, 4vw);
+    font-weight: bold;
+
+}
+
+/* Keep the rotating keyword distinct from the primary hero headline. */
+.main-section-container .main-section-title2 {
+    font-size: clamp(30px, 3.8vw, 48px);
+    line-height: 1.12;
+    letter-spacing: -1.8px;
+}
+
+/* The phrase chip gets the theme background; its letters stay transparent. */
+.main-section-title2 .rotating-hero-core {
+    display: inline-block;
+    min-width: 6ch;
+    padding: 0 0.12em;
+    border-radius: 0.14em;
+    color: var(--slot-ink);
+    background: var(--slot-bg);
+    white-space: pre;
+}
+
+/* Give the phrase a red chip and red letters in dark mode. */
+:root[data-theme="dark"] .main-section-title2 .rotating-hero-core {
+    color: #ef4444;
+    background-color: #32191d;
+}
+
+:root[data-theme="dark"] .main-section-title2 .rotating-hero-core .slot-char {
+    color: #ef4444;
+}
+
+/* Slot-machine letters */
+.slot-char {
+    display: inline-block;
+    margin: 0 0.04em;
+    border-radius: 0.1em;
+    background: transparent;
+    text-align: center;
+}
+
+.slot-char.rolling {
+    min-width: 0.62em;
+    line-height: 0.78;
+    background-color: var(--slot-chk-b);
+    background-image:
+            linear-gradient(45deg, var(--slot-chk-a) 25%, transparent 25%, transparent 75%, var(--slot-chk-a) 75%),
+            linear-gradient(45deg, var(--slot-chk-a) 25%, transparent 25%, transparent 75%, var(--slot-chk-a) 75%);
+    background-size: 0.2em 0.2em;
+    background-position: 0 0, 0.1em 0.1em;
+}
+
+:root[data-theme="dark"] .slot-char.rolling {
+    --slot-chk-a: #51282d;
+    --slot-chk-b: #261619;
+}
+
+@media (max-width: 540px) {
+    .main-section-container .main-section-title2 {
+        font-size: clamp(28px, 8vw, 42px);
+        letter-spacing: -1.2px;
+    }
+}
+
+/* Glow after the new phrase forms */
+.main-section-title2 .rotating-hero-core.glow {
+    animation: slot-word-glow 1.3s ease-out;
+}
+
+@keyframes slot-word-glow {
+    0%, 100% { text-shadow: 0 0 0 transparent; }
+    25% {
+        text-shadow:
+                0 0 0.25em var(--slot-glow),
+                0 0 0.6em var(--slot-glow),
+                0 0 1.1em var(--slot-glow);
+    }
+}
+
+.slot-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .main-section-title2 .rotating-hero-core.glow {
+        animation: none;
+    }
+}
+.main-section-description{
+    font-family: Manrope, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    font-weight: bolder;
+    overflow-wrap: break-word;
+    max-width: 420px;
+    color: #635e5e;
+    margin-top: 10px;
+    margin-bottom: 10px;
+
+}
+
+.main-section-features{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 75%;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.feature-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #44484d;
+    font-family: Manrope, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.feature-icon {
+    width: 18px;
+    height: 18px;
+    color: #2563EB;
+    stroke-width: 2;
+    flex-shrink: 0;
+}
+
+.main-section-upload-container{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    background: white;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    height: 180px;
+    width: 80%;
+    flex-shrink: 0;
+
+}
+
+.main-section-upload-area{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    border: #2563EB dashed 1.5px;
+    border-radius: 10px;
+    transition:
+            background-color 0.2s ease,
+            border-color 0.2s ease;
+
+    flex-shrink: 0;
+
+}
+
+.main-section-upload-button{
+
+    padding: 5px 8px;
+    border-radius: 8px;
+    background: #2563EB;
+    color: white;
+    font-weight: bold;
+    font-family: Manrope, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    border: none;
+    margin-top: 8px;
+    margin-bottom: 8px;
+    transition: .2s ease-in;
+}
+
+.main-section-upload-area p{
+    font-family: Manrope, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 14px;
+    font-weight:  bolder;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+
+}
+
+.main-section-upload-button:hover{
+
+    transform: scale(1.05);
+
+    cursor: pointer;
+
+}
+
+.main-section-upload-area.dragging {
+    background: #EEF2FF;
+    border-color: #7C3AED;
+    border-style: solid;
+}
+
+.selected-file {
+    color: #166534;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.upload-error {
+    color: #DC2626;
+    font-size: 14px;
+    text-align: center;
+}
+
+
+.hero-preview-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 1;
+    min-width: 0;
+    min-height: 480px;
+
+    padding: 20px;
+    margin-bottom: 30px;
+    box-sizing: border-box;
+    overflow: visible;
+}
+
+.hero-preview-circle-hallow{
+    position: absolute;
+    width: 68%;
+    height: 500px;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 50%;
+    background: #f7f7f8;
+
+}
+
+.hero-preview-before,
+.hero-preview-after {
+    position: absolute;
+
+    width: 48%;
+    height: 400px;
+
+    box-sizing: border-box;
+    border: 2px solid #DDE4FF;
+    border-radius: 20px;
+
+    background: white;
+    box-shadow: 0 15px 40px rgba(79, 70, 229, 0.12);
+}
+
+.hero-preview-before {
+    left: 5%;
+    top: 35px;
+
+    transform: rotate(-3deg);
+    z-index: 1;
+}
+
+.hero-preview-after {
+    right: 3%;
+    top: 75px;
+
+    transform: rotate(3deg);
+    z-index: 2;
+}
+
+.hero-preview-before img,
+.hero-preview-after img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    border-radius: 18px;
+}
+
+.preview-label {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 3;
+
+    padding: 6px 14px;
+    color: white;
+    background: #4F46E5;
+
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}

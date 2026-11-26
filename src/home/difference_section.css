@@ -1,0 +1,426 @@
+/* ========================================
+   MAIN SECTION
+======================================== */
+
+.see-difference-section {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 70px 6%;
+
+    background: linear-gradient(
+            135deg,
+            #F8FAFF 0%,
+            #EEF2FF 50%,
+            #F3F1FF 100%
+    );
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+
+/* ========================================
+   SECTION HEADER
+======================================== */
+
+.see-difference-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+
+    width: 100%;
+    max-width: 700px;
+}
+
+
+/* Badge */
+
+.see-difference-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 8px 16px;
+
+    border-radius: 30px;
+    background-color: #DEE8FF;
+    color: #0F58F4;
+
+    font-family: Manrope, Poppins, Inter, sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.see-difference-badge svg {
+    flex-shrink: 0;
+}
+
+
+/* Main heading */
+
+.see-difference-title {
+    margin: 0;
+
+    font-family: Manrope, Poppins, Inter, sans-serif;
+    font-size: clamp(30px, 3.5vw, 48px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -1.2px;
+
+    color: #101828;
+}
+
+
+/* Subtitle */
+
+.see-difference-subtitle {
+    margin: 0;
+
+    font-family: Manrope, Poppins, Inter, sans-serif;
+    font-size: clamp(14px, 1.3vw, 18px);
+    font-weight: 500;
+    line-height: 1.8;
+
+    color: #667085;
+}
+
+
+/* ========================================
+   COMPARISON GRID
+======================================== */
+
+.comparison-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 24px;
+    width: 100%;
+    max-width: 1400px;
+}
+
+
+/* ========================================
+   COMPARISON CARD
+======================================== */
+
+.comparison-card {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+    min-width: 0;
+
+    padding: 12px;
+
+    background-color: #FFFFFF;
+    border: 1px solid #DFE6FF;
+    border-radius: 18px;
+
+    box-shadow: 0 8px 24px rgba(79, 70, 229, 0.06);
+
+    transition:
+            transform 0.25s ease,
+            box-shadow 0.25s ease;
+}
+
+
+.comparison-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+            0 16px 35px rgba(79, 70, 229, 0.12);
+}
+
+
+/* ========================================
+   IMAGE WRAPPERS
+======================================== */
+
+.comparison-image-wrapper {
+    position: relative;
+
+    flex: 1;
+    min-width: 0;
+
+    aspect-ratio: 1 / 1;
+
+    border-radius: 12px;
+    overflow: hidden;
+
+    background-color: #F2F4F7;
+}
+
+
+/* Checkerboard background for transparent images */
+
+.removed-image-wrapper {
+    background-color: #FFFFFF;
+
+    background-image:
+            linear-gradient(45deg, #E5E7EB 25%, transparent 25%),
+            linear-gradient(-45deg, #E5E7EB 25%, transparent 25%),
+            linear-gradient(45deg, transparent 75%, #E5E7EB 75%),
+            linear-gradient(-45deg, transparent 75%, #E5E7EB 75%);
+
+    background-size: 20px 20px;
+
+    background-position:
+            0 0,
+            0 10px,
+            10px -10px,
+            -10px 0;
+}
+
+
+/* Images */
+
+.comparison-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* Show the complete product in the transparent image */
+
+.removed-image-wrapper .comparison-image {
+    object-fit: contain;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+
+/* ========================================
+   IMAGE LABELS
+======================================== */
+
+.comparison-label {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 1;
+
+    display: inline-block;
+
+    max-width: calc(100% - 20px);
+    box-sizing: border-box;
+
+    padding: 6px 10px;
+
+    border-radius: 20px;
+
+    font-family: Manrope, Poppins, Inter, sans-serif;
+    font-size: clamp(9px, 0.8vw, 12px);
+    font-weight: 800;
+    line-height: 1.3;
+
+    white-space: nowrap;
+}
+
+
+.original-label {
+    color: #FFFFFF;
+    background-color: rgba(40, 40, 40, 0.72);
+}
+
+
+.removed-label {
+    color: #FFFFFF;
+    background-color: #0F58F4;
+}
+
+
+/* ========================================
+   ARROW BETWEEN IMAGES
+======================================== */
+
+.comparison-arrow {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 38px;
+    height: 38px;
+
+    margin: 0 -8px;
+
+    border: 3px solid #FFFFFF;
+    border-radius: 50%;
+
+    color: #FFFFFF;
+    background-color: #0F58F4;
+
+    box-shadow: 0 4px 12px rgba(15, 88, 244, 0.25);
+}
+
+
+/* ========================================
+   TABLETS
+======================================== */
+
+@media (max-width: 1024px) {
+
+    .see-difference-section {
+        padding: 60px 5%;
+        gap: 35px;
+    }
+
+    .comparison-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .comparison-card {
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .comparison-arrow {
+        width: 32px;
+        height: 32px;
+    }
+
+    .comparison-arrow svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .comparison-label {
+        top: 8px;
+        left: 8px;
+        padding: 5px 8px;
+        font-size: 10px;
+    }
+
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+
+    .see-difference-section {
+        padding: 45px 18px;
+        gap: 28px;
+    }
+
+    .see-difference-header {
+        gap: 10px;
+    }
+
+    .see-difference-badge {
+        padding: 7px 12px;
+        font-size: 12px;
+    }
+
+    .see-difference-title {
+        font-size: clamp(28px, 8vw, 36px);
+        letter-spacing: -0.6px;
+    }
+
+    .see-difference-subtitle {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .comparison-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+
+        width: 100%;
+        max-width: 440px;
+    }
+
+    .comparison-card {
+        gap: 10px;
+        padding: 10px;
+        border-radius: 15px;
+    }
+
+    .comparison-image-wrapper {
+        border-radius: 10px;
+    }
+
+    .comparison-arrow {
+        width: 32px;
+        height: 32px;
+
+        margin: 0 -7px;
+
+        border-width: 2px;
+    }
+
+    .comparison-arrow svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .comparison-label {
+        top: 7px;
+        left: 7px;
+
+        padding: 5px 7px;
+        font-size: clamp(8px, 2.2vw, 10px);
+    }
+
+    .removed-image-wrapper .comparison-image {
+        padding: 5px;
+    }
+
+}
+
+
+/* ========================================
+   VERY SMALL SCREENS
+======================================== */
+
+@media (max-width: 360px) {
+
+    .see-difference-section {
+        padding: 35px 12px;
+    }
+
+    .comparison-card {
+        gap: 7px;
+        padding: 7px;
+    }
+
+    .comparison-arrow {
+        width: 27px;
+        height: 27px;
+        margin: 0 -6px;
+    }
+
+    .comparison-arrow svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    .comparison-label {
+        top: 5px;
+        left: 5px;
+        padding: 4px 5px;
+        font-size: 8px;
+    }
+
+}

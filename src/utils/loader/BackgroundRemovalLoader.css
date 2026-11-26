@@ -1,0 +1,444 @@
+/* =====================================
+   FULL-PAGE TRANSPARENT OVERLAY
+===================================== */
+
+.bgr-overlay {
+    --bgr-blue: #2864ff;
+    --bgr-indigo: #635bff;
+    --bgr-cyan: #54c8ff;
+
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    /*
+     * The page stays visible behind the loader.
+     * The blur creates a focused modal effect.
+     */
+    background: rgba(237, 243, 255, 0.48);
+
+    -webkit-backdrop-filter: blur(9px);
+    backdrop-filter: blur(9px);
+
+    animation: bgr-overlay-appear 220ms ease-out both;
+}
+
+@keyframes bgr-overlay-appear {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* =====================================
+   LOADER CARD
+===================================== */
+
+.bgr-loader {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: min(100%, 390px);
+
+    padding: 30px 28px 24px;
+
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    border-radius: 26px;
+
+    background: rgba(255, 255, 255, 0.82);
+
+    -webkit-backdrop-filter: blur(24px);
+    backdrop-filter: blur(24px);
+
+    box-shadow:
+            0 28px 90px rgba(36, 76, 160, 0.15),
+            0 8px 24px rgba(36, 76, 160, 0.08),
+            inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+    animation: bgr-card-appear 350ms ease-out both;
+}
+
+@keyframes bgr-card-appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* =====================================
+   SCANNING PREVIEW
+===================================== */
+
+.bgr-stage {
+    position: relative;
+
+    width: 240px;
+    height: 240px;
+
+    overflow: hidden;
+
+    border: 1px solid rgba(93, 124, 210, 0.2);
+    border-radius: 21px;
+
+    background: #edf2ff;
+
+    box-shadow:
+            0 12px 35px rgba(40, 100, 255, 0.13),
+            0 0 0 5px rgba(40, 100, 255, 0.035);
+}
+
+.bgr-scene {
+    position: absolute;
+    inset: 0;
+}
+
+.bgr-scene svg {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+}
+
+.bgr-real-stage { background: #11131a; }
+.bgr-processing-image { display:block; width:100%; height:100%; object-fit:contain; }
+.bgr-status span { display:flex; align-items:center; justify-content:center; gap:8px; }
+
+
+/* =====================================
+   CHECKERBOARD TRANSPARENCY
+===================================== */
+
+.bgr-removed {
+    background-color: #ffffff;
+
+    background-image:
+            linear-gradient(
+                    45deg,
+                    #dfe5f0 25%,
+                    transparent 25%,
+                    transparent 75%,
+                    #dfe5f0 75%
+            ),
+            linear-gradient(
+                    45deg,
+                    #dfe5f0 25%,
+                    transparent 25%,
+                    transparent 75%,
+                    #dfe5f0 75%
+            );
+
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+
+    clip-path: inset(0 100% 0 0);
+
+    animation:
+            bgr-reveal 3.2s cubic-bezier(0.65, 0, 0.35, 1)
+            infinite alternate;
+}
+
+@keyframes bgr-reveal {
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+
+/* =====================================
+   SCANNING BEAM
+===================================== */
+
+.bgr-beam {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+
+    z-index: 2;
+
+    width: 3px;
+
+    background: linear-gradient(
+            to bottom,
+            transparent,
+            var(--bgr-cyan, #54c8ff),
+            #2864ff,
+            #8c82ff,
+            transparent
+    );
+
+    box-shadow:
+            0 0 10px 3px rgba(40, 100, 255, 0.38),
+            0 0 25px 5px rgba(99, 91, 255, 0.2);
+
+    animation:
+            bgr-sweep 3.2s cubic-bezier(0.65, 0, 0.35, 1)
+            infinite alternate;
+}
+
+@keyframes bgr-sweep {
+    to {
+        left: calc(100% - 3px);
+    }
+}
+
+
+/* =====================================
+   IMAGE LABELS
+===================================== */
+
+.bgr-label {
+    position: absolute;
+    z-index: 3;
+
+    top: 12px;
+
+    padding: 7px 10px;
+
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 8px;
+
+    background: rgba(21, 38, 76, 0.72);
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+
+    backdrop-filter: blur(8px);
+}
+
+.bgr-label-before {
+    left: 12px;
+}
+
+.bgr-label-after {
+    right: 12px;
+}
+
+
+/* =====================================
+   ANIMATED STATUS TEXT
+===================================== */
+
+.bgr-status {
+    position: relative;
+
+    width: 100%;
+    min-height: 25px;
+    margin-top: 25px;
+
+    color: #243b72;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 750;
+    letter-spacing: -0.15px;
+
+    text-align: center;
+}
+
+.bgr-status span {
+    position: absolute;
+    inset: 0;
+
+    opacity: 1;
+    animation: none;
+}
+
+.bgr-status span:nth-child(2) {
+    animation-delay: 3.2s;
+}
+
+.bgr-status span:nth-child(3) {
+    animation-delay: 6.4s;
+}
+
+@keyframes bgr-text {
+    0% {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    4%,
+    30% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    34%,
+    100% {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+}
+
+
+/* =====================================
+   DESCRIPTION
+===================================== */
+
+.bgr-description {
+    margin: 7px 0 20px;
+
+    color: #7b89a7;
+
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1.6;
+
+    text-align: center;
+}
+
+
+/* =====================================
+   INDETERMINATE PROGRESS BAR
+===================================== */
+
+.bgr-bar {
+    width: 100%;
+    height: 5px;
+
+    overflow: hidden;
+
+    border-radius: 999px;
+
+    background: #e5eaff;
+}
+
+.bgr-bar-fill {
+    width: 34%;
+    height: 100%;
+
+    border-radius: inherit;
+
+    background: linear-gradient(
+            90deg,
+            #2864ff,
+            #635bff,
+            #54c8ff
+    );
+
+    box-shadow: 0 0 12px rgba(40, 100, 255, 0.24);
+
+    animation: bgr-progress 1.35s ease-in-out infinite;
+}
+
+@keyframes bgr-progress {
+    0% {
+        transform: translateX(-105%);
+    }
+
+    100% {
+        transform: translateX(275%);
+    }
+}
+
+
+/* =====================================
+   FOOTER STATUS
+===================================== */
+
+.bgr-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    margin-top: 19px;
+
+    color: #8995ad;
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.bgr-pulse {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #3982ff;
+
+    box-shadow: 0 0 0 4px rgba(40, 100, 255, 0.1);
+
+    animation: bgr-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes bgr-pulse {
+    50% {
+        opacity: 0.5;
+        box-shadow: 0 0 0 7px rgba(40, 100, 255, 0.025);
+    }
+}
+
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 480px) {
+    .bgr-overlay {
+        padding: 18px;
+        background: rgba(237, 243, 255, 0.58);
+    }
+
+    .bgr-loader {
+        padding: 23px 20px 21px;
+        border-radius: 22px;
+    }
+
+    .bgr-stage {
+        width: min(240px, 68vw);
+        height: min(240px, 68vw);
+    }
+
+    .bgr-status {
+        margin-top: 22px;
+    }
+}
+
+
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .bgr-overlay,
+    .bgr-loader {
+        animation: none;
+    }
+
+    .bgr-removed,
+    .bgr-beam,
+    .bgr-bar-fill,
+    .bgr-pulse {
+        animation-duration: 8s;
+    }
+
+    .bgr-status span {
+        animation: none;
+    }
+
+    .bgr-status span:first-child { opacity: 1; }
+}

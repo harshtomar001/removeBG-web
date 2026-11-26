@@ -1,0 +1,285 @@
+/*header section*/
+
+html body{
+overflow-y: auto;
+}
+
+.header{
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 14px;
+
+}
+
+#toolbar_header {
+
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    background-color: white;
+    border-bottom: 1.5px solid rgb(214 211 211 / 0.34);
+
+
+
+}
+
+
+#website_logo_name {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding-left: 20px;
+    flex-shrink: 0;
+}
+
+
+#website_logo_name img {
+    height: 40px;
+    width: 40px;
+    padding-right: 10px;
+}
+
+
+.logo_name{
+    font-size:30px;
+    font-weight:800;
+    color:#111827;
+    font-family:"Poppins",sans-serif;
+}
+
+
+.logo_name span{
+    background:linear-gradient(90deg,#7C3AED,#2563EB);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+
+#login_div{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    width: fit-content;
+    height: fit-content;
+    margin-left: auto;
+    padding-right: 14px;
+    padding-left: 14px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    font-size: 16px;
+    border: 0px;
+    border-radius: 5px;
+    background-color: #3171fd;
+    font-weight: bold;
+    color: white;
+    transition: all 0.2s ease-in-out;
+
+}
+
+
+#login_div:hover{
+    background-color: #2563EB;
+    color: white;
+    cursor: pointer;
+    transform: scale(1.05);
+
+}
+
+
+.features{
+    display: flex;
+    gap: 10px;
+    flex: 1;
+    justify-content: flex-start;
+    align-items: center;
+    width: fit-content;
+}
+
+.features p {
+    padding-left: 12px;
+    padding-right: 12px;
+    font: bold 14px/1.5 "Poppins",sans-serif;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    transition: background-color 0.2s ease, color 0.2s ease , transform 0.4s ease;
+    border: 0px;
+    border-radius: 12px;
+    margin-left: 2px;
+    margin-right: 4px;
+
+}
+
+
+.features p:first-child {
+    margin-left: 15px;
+}
+
+
+
+.features p:not(.active):hover {
+    background-color: #e2e3e6;
+    transform: scale(1.03);
+    cursor: pointer;
+
+}
+
+
+
+.active{
+    background-color: #f6f7f8;
+    color: #5757f8;
+    transition: none;
+}
+
+.hamburger{
+    font-size: 40px;
+    margin-right: 20px;
+    cursor: pointer;
+    display: none;
+
+
+
+}
+
+.mobile-menu{
+
+    position:absolute;
+    top:70px;
+    right:20px;
+    width:180px;
+    background:white;
+    border-radius:12px;
+    box-shadow:0 5px 20px rgba(0,0,0,.15);
+    padding:10px 20px;
+    display:flex;
+    flex-direction:column;
+    align-items: center;
+    justify-content: center;
+    gap:25px;
+
+}
+
+.mobile-menu p{
+    width:100%;
+    text-align: center;
+    color:black;
+    font-size:20px;
+    font-family: 'Poppins',sans-serif;
+    font-weight: bolder;
+    padding:0px 0px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mobile-menu p.active{
+    color: #4F46E5;
+
+    background-color: #e2e3e6;
+    padding: 10px 10px;
+    border: none;
+    border-radius: 10px;
+}
+
+
+
+.divider{
+    width: 90%;
+    height: 1px;
+    background: #e5e7eb;
+    margin: 5px auto 10px auto;
+}
+
+.login-menu{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    width: 85%;
+    padding: 12px 0;
+
+    background: #3b82f6;
+    color: white;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 18px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.login-mobile:hover{
+    background: #2563eb;
+}
+
+.mobile_menu_icon {
+    display: none;   /* or block */
+    color: #6B7280;
+    font-size: 22px;
+    margin-right: 10px;      /* better than padding-right */
+    flex-shrink: 0;
+}
+
+.icon_active{
+    color: #4F46E5;
+
+
+}
+
+@media (max-width:1024px){
+
+    .api{
+        display:none;
+    }
+
+    .hamburger{
+        display: flex;
+
+    }
+    #login_div{
+        display: none;
+    }
+
+}
+@media (max-width:970px){
+
+    .tools{
+        display:none;
+    }
+
+}
+@media (max-width:900px){
+
+    .pricing{
+        display:none;
+    }
+
+}
+@media (max-width:750px){
+
+    .uploads{
+        display:none;
+    }
+
+}
+@media (max-width:640px){
+
+    .home{
+        display:none;
+    }
+
+
+
+}
+@media (max-width:500px){
+    .mobile_menu_icon{
+        display: inline-block;
+    }
+}
+
