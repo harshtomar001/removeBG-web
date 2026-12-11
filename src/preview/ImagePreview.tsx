@@ -18,7 +18,7 @@ import BackgroundRemovalLoader from "../utils/loader/BackgroundRemovalLoader";
 import "./ImagePreview.css";
 import { useNavigate } from "react-router-dom";
 import { useSelectedImage } from "../context/SelectedImageContext";
-import { removeBackground } from "../api/backgroundRemoval";
+import { removeBackground, type BackgroundRemovalJobStatus } from "../api/backgroundRemoval";
 import WorkspaceStatus from "./WorkspaceStatus";
 
 interface ImagePreviewProps {
@@ -37,11 +37,13 @@ export default function ImagePreview({
 
     const [previewUrl, setPreviewUrl] = useState<string | null>(null);
     const [isProcessing, setIsProcessing] = useState(false);
+    const [jobStatus, setJobStatus] = useState<BackgroundRemovalJobStatus | null>(null);
     const [zoom, setZoom] = useState(1);
     const [processingError, setProcessingError] = useState("");
     const [dimensions, setDimensions] = useState("Reading image…");
     const [fullscreen, setFullscreen] = useState(false);
     const frameRef = useRef<HTMLDivElement>(null);
+    const abortControllerRef = useRef<AbortController | null>(null);
 
     const navigate = useNavigate();
 
@@ -78,6 +80,12 @@ export default function ImagePreview({
         return () => document.removeEventListener("fullscreenchange", update);
     }, []);
 
+    useEffect(() => {
+        return () => {
+            abortControllerRef.current?.abort();
+        };
+    }, []);
+
     const imageName = image?.name || "No image selected";
 
     const imageSize = image
@@ -108,15 +116,21 @@ export default function ImagePreview({
     const handleRemoveBackground = async () => {
         if (!image || isProcessing) return;
 
+        abortControllerRef.current?.abort();
+        const controller = new AbortController();
+        abortControllerRef.current = controller;
+
         setIsProcessing(true);
+        setJobStatus("pending");
         setProcessingError("");
         setProcessedImage(null);
         setProcessedImageId(null);
 
-
-
         try {
-            const { blob: resultBlob, imageId } = await removeBackground(image);
+            const { blob: resultBlob, imageId } = await removeBackground(image, {
+                signal: controller.signal,
+                onStatusChange: setJobStatus,
+            });
 
             if (!resultBlob.type.startsWith("image/")) {
                 throw new Error(
@@ -132,6 +146,9 @@ export default function ImagePreview({
             navigate(`/result/${imageName}`);
 
         } catch (error) {
+            if (error instanceof DOMException && error.name === "AbortError") {
+                return;
+            }
             console.error("Background removal failed:", error);
 
             const message = error instanceof Error
@@ -141,7 +158,11 @@ export default function ImagePreview({
             setProcessingError(message);
 
         } finally {
+            if (abortControllerRef.current === controller) {
+                abortControllerRef.current = null;
+            }
             setIsProcessing(false);
+            setJobStatus(null);
         }
     };
 
@@ -284,7 +305,7 @@ export default function ImagePreview({
                             {isProcessing ? <LoaderCircle size={17} className="processing-spinner" /> : <Sparkles size={17} />}
 
                             {isProcessing
-                                ? "Processing..."
+                                ? (jobStatus === "queued" || jobStatus === "pending" ? "Queued..." : "Processing...")
                                 : "Remove Background"}
 
                             <span className="button-arrow">›</span>
@@ -331,7 +352,7 @@ export default function ImagePreview({
                 </aside>
             </div>
 
-            <BackgroundRemovalLoader visible={isProcessing} imageUrl={previewUrl} />
+            <BackgroundRemovalLoader visible={isProcessing} imageUrl={previewUrl} status={jobStatus} />
 
         </main>
     );
