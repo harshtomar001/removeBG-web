@@ -35,19 +35,27 @@ export function enableAuthRefresh(): void {
     refreshDisabled = false;
 }
 
+export type ApiErrorCategory = "http_error" | "network_error";
+
 export class ApiError extends Error {
     readonly status: number;
-    readonly response: Response;
+    readonly response: Response | null;
+    readonly requestId: string | null;
+    readonly category: ApiErrorCategory;
 
     constructor(
         message: string,
         status: number,
-        response: Response,
+        response: Response | null,
+        requestId: string | null = response?.headers.get("X-Request-ID") ?? null,
+        category: ApiErrorCategory = "http_error",
     ) {
         super(message);
         this.name = "ApiError";
         this.status = status;
         this.response = response;
+        this.requestId = requestId;
+        this.category = category;
     }
 }
 
@@ -80,7 +88,16 @@ export async function apiRequest(
 
     }
 
-    const response = await fetch(url, { ...requestOptions, headers });
+    let response: Response;
+    try {
+        response = await fetch(url, { ...requestOptions, headers });
+    } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError") {
+            throw error;
+        }
+        console.error("API network error", { endpoint: path, category: "network_error" });
+        throw new ApiError("Network error while contacting the server.", 0, null, null, "network_error");
+    }
 
     if (
         response.status === 401 && effectiveAccessToken && !skipAuthRefresh && !authRetry && refreshHandler && !refreshDisabled
@@ -122,7 +139,14 @@ export async function apiRequest(
 
         }
 
-        throw new ApiError(message, response.status, response);
+        const requestId = response.headers.get("X-Request-ID");
+        console.error("API HTTP error", {
+            endpoint: path,
+            status: response.status,
+            requestId,
+            category: "http_error",
+        });
+        throw new ApiError(message, response.status, response, requestId, "http_error");
     }
 
     return response;

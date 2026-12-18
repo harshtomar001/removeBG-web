@@ -1,4 +1,4 @@
-import { apiRequest } from "./client";
+import { ApiError, apiRequest } from "./client";
 
 export type BackgroundRemovalJobStatus =
     | "pending"
@@ -138,6 +138,10 @@ export async function removeBackground(
             throw new DOMException("Aborted", "AbortError");
         }
         if (Date.now() - startedAt > MAX_POLL_DURATION_MS) {
+            console.error("Background removal polling timed out", {
+                jobId: submission.job_id,
+                category: "polling_timeout",
+            });
             throw new Error("Background removal timed out. Please try again.");
         }
 
@@ -156,7 +160,7 @@ export async function removeBackground(
             if (error instanceof DOMException && error.name === "AbortError") {
                 throw error;
             }
-            if (error instanceof Error && error.name === "ApiError") {
+            if (error instanceof ApiError && error.category === "http_error") {
                 throw error;
             }
             consecutiveTransientErrors += 1;
@@ -188,6 +192,10 @@ export async function removeBackground(
         }
 
         if (statusResponse.status === "failed") {
+            console.error("Background removal job failed", {
+                jobId: submission.job_id,
+                category: "job_failed",
+            });
             throw new Error(
                 statusResponse.detail || "Background removal failed. Please try again.",
             );
